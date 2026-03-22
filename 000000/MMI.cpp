@@ -1,0 +1,43 @@
+#include<iostream>
+#include <climits>
+#include<vector>
+using namespace std;
+#define int long long
+
+int gcd(int a , int b) {
+	if (b == 0) {
+		return a;
+	}
+	return gcd(b, a % b);
+}
+
+vector<int> EED(int a , int b) {
+	if (b == 0) {
+		return{1, 0, a};
+	}
+
+	vector<int>result = EED(b , a % b);
+	int current_x = result[0];
+	int current_y = result[1];
+	int x = current_y;
+	int y = (current_x - (a / b) * current_y);
+	int z = result[2];
+	return {x , y , z};
+}
+
+int MMI(int a, int m) {
+	if (gcd(a, m) != 1) {
+		cout << "MMI doesn't exist" << endl;
+		return -1;
+	}
+
+	vector<int>result = EED(a , m);
+	int x = result[0];
+	return (x + m) % m;
+}
+
+int32_t main() {
+	int a, m;
+	cin >> a >> m;
+	cout << MMI(a, m) << endl;
+}
